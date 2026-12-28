@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Deadline planner</title>
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<h1>Deadline planner</h1>
+
+	<form id="deadline-form">
+		<p>
+			<label for="taak">Taak:</label>
+			<input type="text" id="taak" name="taak">
+		</p>
+		<p>
+			<label for="vak">Vak:</label>
+			<input type="text" id="vak" name="vak">
+		</p>
+		<p>
+			<label for="datum">Datum:</label>
+			<input type="date" id="datum" name="datum">
+		</p>
+		<button type="submit">Toevoegen</button>
+	</form>
+
+	<ul id="deadline-list"></ul>
+</body>
+</html>
