@@ -3,7 +3,26 @@ const taskInput = document.getElementById("taak");
 const subjectInput = document.getElementById("vak");
 const dateInput = document.getElementById("datum");
 const deadlineList = document.getElementById("deadline-list");
-const savedDeadlines = JSON.parse(localStorage.getItem("deadlines")) || [];
+const storedDeadlines = localStorage.getItem("deadlines");
+const savedDeadlines = storedDeadlines === null ? [] : JSON.parse(storedDeadlines);
+
+if (storedDeadlines === null) {
+	function dateFromToday(daysFromToday) {
+		const date = new Date();
+		date.setDate(date.getDate() + daysFromToday);
+		const month = String(date.getMonth() + 1).padStart(2, "0");
+		const day = String(date.getDate()).padStart(2, "0");
+		return date.getFullYear() + "-" + month + "-" + day;
+	}
+
+	savedDeadlines.push(
+		"Samenvatting maken - Nederlands - " + dateFromToday(2),
+		"Oefentoets leren - Wiskunde - " + dateFromToday(5),
+		"Verslag afronden - Biologie - " + dateFromToday(10)
+	);
+	localStorage.setItem("deadlines", JSON.stringify(savedDeadlines));
+}
+
 let editingIndex = -1;
 
 function addDeadlineToList(deadline) {
