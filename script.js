@@ -4,7 +4,15 @@ const subjectInput = document.getElementById("vak");
 const dateInput = document.getElementById("datum");
 const deadlineList = document.getElementById("deadline-list");
 const storedDeadlines = localStorage.getItem("deadlines");
-const savedDeadlines = storedDeadlines === null ? [] : JSON.parse(storedDeadlines);
+let savedDeadlines = [];
+if (storedDeadlines !== null) {
+	try {
+		const parsedDeadlines = JSON.parse(storedDeadlines);
+		savedDeadlines = Array.isArray(parsedDeadlines) ? parsedDeadlines : [];
+	} catch {
+		savedDeadlines = [];
+	}
+}
 
 if (storedDeadlines === null) {
 	function dateFromToday(daysFromToday) {
