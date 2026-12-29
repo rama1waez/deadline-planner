@@ -106,6 +106,10 @@ form.addEventListener("submit", function (event) {
 		alert("Vul een taak in.");
 		return;
 	}
+	if (subjectInput.value.includes(" - ")) {
+		alert("De naam van het vak mag geen ' - ' bevatten.");
+		return;
+	}
 	if (isDeadlineDateInvalid(dateInput.value)) {
 		alert("Kies vandaag of een latere datum.");
 		return;
