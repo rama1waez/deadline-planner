@@ -27,13 +27,24 @@ let editingIndex = -1;
 
 function addDeadlineToList(deadline) {
 	const listItem = document.createElement("li");
-	listItem.appendChild(document.createTextNode(deadline + " "));
+	const deadlineInfo = document.createElement("div");
+	deadlineInfo.className = "deadline-info";
+
+	const deadlineText = document.createElement("span");
+	deadlineText.className = "deadline-text";
+	deadlineText.textContent = deadline;
+	deadlineInfo.appendChild(deadlineText);
+
 	const deadlineParts = deadline.split(" - ");
 	if (isUrgentDeadline(deadlineParts[deadlineParts.length - 1])) {
-		listItem.appendChild(document.createTextNode("DRINGEND "));
+		const urgentLabel = document.createElement("span");
+		urgentLabel.className = "urgent-label";
+		urgentLabel.textContent = "DRINGEND";
+		deadlineInfo.appendChild(urgentLabel);
 	}
 
 	const editButton = document.createElement("button");
+	editButton.type = "button";
 	editButton.textContent = "Bewerken";
 	editButton.addEventListener("click", function () {
 		const parts = deadline.split(" - ");
@@ -44,6 +55,7 @@ function addDeadlineToList(deadline) {
 	});
 
 	const deleteButton = document.createElement("button");
+	deleteButton.type = "button";
 	deleteButton.textContent = "Verwijderen";
 	deleteButton.addEventListener("click", function () {
 		const index = Array.from(deadlineList.children).indexOf(listItem);
@@ -57,9 +69,13 @@ function addDeadlineToList(deadline) {
 		showDeadlines();
 	});
 
-	listItem.appendChild(editButton);
-	listItem.appendChild(document.createTextNode(" "));
-	listItem.appendChild(deleteButton);
+	const actions = document.createElement("div");
+	actions.className = "deadline-actions";
+	actions.appendChild(editButton);
+	actions.appendChild(deleteButton);
+
+	listItem.appendChild(deadlineInfo);
+	listItem.appendChild(actions);
 	deadlineList.appendChild(listItem);
 }
 
