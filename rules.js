@@ -5,7 +5,8 @@ function isTaskEmpty(task) {
 function isDeadlineDateInvalid(dateValue) {
 	const today = new Date();
 	today.setHours(0, 0, 0, 0);
-	return dateValue === "" || new Date(dateValue + "T00:00:00") < today;
+	const deadlineDate = new Date(dateValue + "T00:00:00");
+	return dateValue === "" || Number.isNaN(deadlineDate.getTime()) || deadlineDate < today;
 }
 
 function isUrgentDeadline(dateValue) {

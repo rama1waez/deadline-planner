@@ -28,6 +28,7 @@ test("isTaskEmpty rejects empty tasks and whitespace", () => {
 
 test("isDeadlineDateInvalid rejects empty and past dates only", () => {
 	assert.equal(rules.isDeadlineDateInvalid(""), true);
+	assert.equal(rules.isDeadlineDateInvalid("not-a-date"), true);
 	assert.equal(rules.isDeadlineDateInvalid(dateFromToday(-1)), true);
 	assert.equal(rules.isDeadlineDateInvalid(dateFromToday(0)), false);
 	assert.equal(rules.isDeadlineDateInvalid(dateFromToday(4)), false);
