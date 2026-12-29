@@ -60,6 +60,8 @@ input {
 
 input[type="date"] {
 	min-width: 0;
+	-webkit-appearance: none;
+	appearance: none;
 }
 
 input:focus-visible,
@@ -170,7 +172,7 @@ button:hover {
 	}
 
 	#deadline-form {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 		padding: 18px;
 	}
