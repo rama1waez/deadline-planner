@@ -36,6 +36,7 @@ node --test
 | `style.css` | Bepaalt de vormgeving van de pagina. | Wordt geladen door `index.html`. |
 | `docs/specificatie.md` | Beschrijft het doel, de functies, de deadline-regels en wat niet bij de app hoort. | Geen andere projectbestanden. |
 | `tests/rules.test.js` | Test de controles uit `rules.js` met Node.js. | `rules.js` en de ingebouwde Node.js-modules `node:assert/strict`, `node:fs`, `node:path`, `node:test` en `node:vm`. |
+| `tests/storage.test.js` | Test dat `script.js` niet crasht bij beschadigde opgeslagen gegevens. | `script.js`, `rules.js` en de ingebouwde Node.js-modules `node:assert/strict`, `node:fs`, `node:path`, `node:test` en `node:vm`. |
 
 ## Bronnen
 
