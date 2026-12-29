@@ -29,12 +29,7 @@ function addDeadlineToList(deadline) {
 	const listItem = document.createElement("li");
 	listItem.appendChild(document.createTextNode(deadline + " "));
 	const deadlineParts = deadline.split(" - ");
-	const deadlineDate = new Date(deadlineParts[deadlineParts.length - 1] + "T00:00:00");
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	const daysUntilDeadline = Math.round((deadlineDate - today) / (1000 * 60 * 60 * 24));
-
-	if (daysUntilDeadline >= 0 && daysUntilDeadline <= 3) {
+	if (isUrgentDeadline(deadlineParts[deadlineParts.length - 1])) {
 		listItem.appendChild(document.createTextNode("DRINGEND "));
 	}
 
@@ -79,13 +74,11 @@ showDeadlines();
 
 form.addEventListener("submit", function (event) {
 	event.preventDefault();
-	if (taskInput.value.trim() === "") {
+	if (isTaskEmpty(taskInput.value)) {
 		alert("Vul een taak in.");
 		return;
 	}
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	if (dateInput.value === "" || new Date(dateInput.value + "T00:00:00") < today) {
+	if (isDeadlineDateInvalid(dateInput.value)) {
 		alert("Kies vandaag of een latere datum.");
 		return;
 	}
