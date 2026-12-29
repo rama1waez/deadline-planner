@@ -25,6 +25,10 @@ if (storedDeadlines === null) {
 
 let editingIndex = -1;
 
+function getDeadlineIndex(listItem) {
+	return Array.from(deadlineList.children).indexOf(listItem);
+}
+
 function addDeadlineToList(deadline) {
 	const listItem = document.createElement("li");
 	const deadlineInfo = document.createElement("div");
@@ -51,14 +55,14 @@ function addDeadlineToList(deadline) {
 		dateInput.value = parts.pop();
 		subjectInput.value = parts.pop();
 		taskInput.value = parts.join(" - ");
-		editingIndex = Array.from(deadlineList.children).indexOf(listItem);
+		editingIndex = getDeadlineIndex(listItem);
 	});
 
 	const deleteButton = document.createElement("button");
 	deleteButton.type = "button";
 	deleteButton.textContent = "Verwijderen";
 	deleteButton.addEventListener("click", function () {
-		const index = Array.from(deadlineList.children).indexOf(listItem);
+		const index = getDeadlineIndex(listItem);
 		if (editingIndex === index) {
 			editingIndex = -1;
 		} else if (editingIndex > index) {
