@@ -6,7 +6,11 @@ function isDeadlineDateInvalid(dateValue) {
 	const today = new Date();
 	today.setHours(0, 0, 0, 0);
 	const deadlineDate = new Date(dateValue + "T00:00:00");
-	return dateValue === "" || Number.isNaN(deadlineDate.getTime()) || deadlineDate < today;
+	const normalizedDate = deadlineDate.getFullYear() + "-"
+		+ String(deadlineDate.getMonth() + 1).padStart(2, "0") + "-"
+		+ String(deadlineDate.getDate()).padStart(2, "0");
+	return dateValue === "" || Number.isNaN(deadlineDate.getTime())
+		|| dateValue !== normalizedDate || deadlineDate < today;
 }
 
 function isUrgentDeadline(dateValue) {
