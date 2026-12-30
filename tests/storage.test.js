@@ -13,7 +13,7 @@ const scriptSource = fs.readFileSync(
 	"utf8"
 );
 
-function runScriptWithStoredValue(storedValue) {
+function runScriptWithStoredValue(storedValue, storageErrors = {}) {
 	function createElement() {
 		return {
 			children: [],
@@ -41,11 +41,18 @@ function runScriptWithStoredValue(storedValue) {
 	};
 	const localStorage = {
 		getItem() {
+			if (storageErrors.read) throw new Error("Read failed");
 			return storedValue;
 		},
-		setItem() {}
+		setItem() {
+			if (storageErrors.write) throw new Error("Write failed");
+		}
 	};
-	const context = vm.createContext({ document, localStorage });
+	const context = vm.createContext({
+		document,
+		localStorage,
+		console: { error() {} }
+	});
 
 	vm.runInContext(rulesSource, context);
 	vm.runInContext(scriptSource, context);
@@ -70,4 +77,12 @@ test("script.js ignores non-text deadlines when loading stored deadlines", () =>
 		deadlineList.children[0].children[0].children[0].textContent,
 		"Essay - Nederlands - 2027-01-02"
 	);
+});
+
+test("script.js does not crash when localStorage cannot be read", () => {
+	assert.doesNotThrow(() => runScriptWithStoredValue(null, { read: true }));
+});
+
+test("script.js does not crash when localStorage cannot be written", () => {
+	assert.doesNotThrow(() => runScriptWithStoredValue(null, { write: true }));
 });

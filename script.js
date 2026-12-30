@@ -3,7 +3,21 @@ const taskInput = document.getElementById("taak");
 const subjectInput = document.getElementById("vak");
 const dateInput = document.getElementById("datum");
 const deadlineList = document.getElementById("deadline-list");
-const storedDeadlines = localStorage.getItem("deadlines");
+let storedDeadlines = null;
+try {
+	storedDeadlines = localStorage.getItem("deadlines");
+} catch (error) {
+	console.error("Taken konden niet uit localStorage worden gelezen.", error);
+}
+
+function saveDeadlines() {
+	try {
+		localStorage.setItem("deadlines", JSON.stringify(savedDeadlines));
+	} catch (error) {
+		console.error("Taken konden niet in localStorage worden opgeslagen.", error);
+	}
+}
+
 let savedDeadlines = [];
 if (storedDeadlines !== null) {
 	try {
@@ -32,7 +46,7 @@ if (storedDeadlines === null) {
 		"Oefentoets leren - Wiskunde - " + dateFromToday(5),
 		"Verslag afronden - Biologie - " + dateFromToday(10)
 	);
-	localStorage.setItem("deadlines", JSON.stringify(savedDeadlines));
+	saveDeadlines();
 }
 
 let editingIndex = -1;
@@ -81,7 +95,7 @@ function addDeadlineToList(deadline) {
 			editingIndex--;
 		}
 		savedDeadlines.splice(index, 1);
-		localStorage.setItem("deadlines", JSON.stringify(savedDeadlines));
+		saveDeadlines();
 		showDeadlines();
 	});
 
@@ -130,7 +144,7 @@ form.addEventListener("submit", function (event) {
 		savedDeadlines[editingIndex] = deadline;
 		editingIndex = -1;
 	}
-	localStorage.setItem("deadlines", JSON.stringify(savedDeadlines));
+	saveDeadlines();
 	showDeadlines();
 
 	form.reset();
