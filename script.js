@@ -106,6 +106,10 @@ form.addEventListener("submit", function (event) {
 		alert("Vul een taak in.");
 		return;
 	}
+	if (isTaskEmpty(subjectInput.value)) {
+		alert("Vul een vak in.");
+		return;
+	}
 	if (subjectInput.value.includes(" - ")) {
 		alert("De naam van het vak mag geen ' - ' bevatten.");
 		return;
