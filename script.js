@@ -8,7 +8,11 @@ let savedDeadlines = [];
 if (storedDeadlines !== null) {
 	try {
 		const parsedDeadlines = JSON.parse(storedDeadlines);
-		savedDeadlines = Array.isArray(parsedDeadlines) ? parsedDeadlines : [];
+		savedDeadlines = Array.isArray(parsedDeadlines)
+			? parsedDeadlines.filter(function (deadline) {
+				return typeof deadline === "string";
+			})
+			: [];
 	} catch {
 		savedDeadlines = [];
 	}

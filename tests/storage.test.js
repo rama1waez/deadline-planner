@@ -14,14 +14,30 @@ const scriptSource = fs.readFileSync(
 );
 
 function runScriptWithStoredValue(storedValue) {
-	const form = { addEventListener() {} };
-	const deadlineList = { textContent: "" };
+	function createElement() {
+		return {
+			children: [],
+			addEventListener() {},
+			appendChild(child) {
+				this.children.push(child);
+			}
+		};
+	}
+
+	const form = createElement();
+	const deadlineList = createElement();
+	Object.defineProperty(deadlineList, "textContent", {
+		set() {
+			this.children = [];
+		}
+	});
 	const document = {
 		getElementById(id) {
 			if (id === "deadline-form") return form;
 			if (id === "deadline-list") return deadlineList;
-			return {};
-		}
+			return { value: "" };
+		},
+		createElement
 	};
 	const localStorage = {
 		getItem() {
@@ -42,4 +58,16 @@ test("script.js does not crash when stored deadlines are invalid JSON", () => {
 
 test("script.js does not crash when stored deadlines are not a list", () => {
 	assert.doesNotThrow(() => runScriptWithStoredValue('{"task":"Essay"}'));
+});
+
+test("script.js ignores non-text deadlines when loading stored deadlines", () => {
+	const deadlineList = runScriptWithStoredValue(
+		JSON.stringify(["Essay - Nederlands - 2027-01-02", null, { task: "Essay" }])
+	);
+
+	assert.equal(deadlineList.children.length, 1);
+	assert.equal(
+		deadlineList.children[0].children[0].children[0].textContent,
+		"Essay - Nederlands - 2027-01-02"
+	);
 });
